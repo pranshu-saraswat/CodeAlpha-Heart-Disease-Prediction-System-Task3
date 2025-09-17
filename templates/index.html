@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="header-title">HeartGuard</h1>
+            <p class="header-subtitle">AI-Powered Heart Disease Prediction</p>
+        </header>
+
+        <main class="content-wrapper">
+            <form action="/predict" method="post" class="predict-form">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="age">Age (years)</label>
+                        <input type="number" name="age" id="age" placeholder="e.g., 54">
+                    </div>
+                    <div class="input-group">
+                        <label for="sex">Gender</label>
+                        <select name="sex" id="sex">
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="1">Male</option>
+                            <option value="0">Female</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="cp">Chest Pain Type</label>
+                        <select name="cp" id="cp">
+                            <option value="" disabled selected>Select Type</option>
+                            <option value="1">Typical Angina</option>
+                            <option value="2">Atypical Angina</option>
+                            <option value="3">Non-anginal Pain</option>
+                            <option value="4">Asymptomatic</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="trestbps">Resting Blood Pressure (mm Hg)</label>
+                        <input type="number" name="trestbps" id="trestbps" placeholder="e.g., 120">
+                    </div>
+                    <div class="input-group">
+                        <label for="chol">Serum Cholesterol (mg/dl)</label>
+                        <input type="number" name="chol" id="chol" placeholder="e.g., 246">
+                    </div>
+                    <div class="input-group">
+                        <label for="fbs">Fasting Blood Sugar > 120 mg/dl</label>
+                        <select name="fbs" id="fbs">
+                            <option value="" disabled selected>Select Option</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="restecg">Resting ECG Results</label>
+                        <select name="restecg" id="restecg">
+                            <option value="" disabled selected>Select Result</option>
+                            <option value="0">Normal</option>
+                            <option value="1">ST-T wave abnormality</option>
+                            <option value="2">Left ventricular hypertrophy</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="thalach">Max Heart Rate Achieved</label>
+                        <input type="number" name="thalach" id="thalach" placeholder="e.g., 162">
+                    </div>
+                    <div class="input-group">
+                        <label for="exang">Exercise Induced Angina</label>
+                        <select name="exang" id="exang">
+                            <option value="" disabled selected>Select Option</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="oldpeak">ST Depression (oldpeak)</label>
+                        <input type="number" step="0.1" name="oldpeak" id="oldpeak" placeholder="e.g., 1.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="slope">ST Slope</label>
+                        <select name="slope" id="slope">
+                            <option value="" disabled selected>Select Slope</option>
+                            <option value="1">Upsloping</option>
+                            <option value="2">Flat</option>
+                            <option value="3">Downsloping</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="ca">Number of Major Vessels</label>
+                        <select name="ca" id="ca">
+                            <option value="" disabled selected>Select Vessels</option>
+                            <option value="0">0</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="thal">Thalassemia</label>
+                        <select name="thal" id="thal">
+                            <option value="" disabled selected>Select Type</option>
+                            <option value="3">Normal</option>
+                            <option value="6">Fixed Defect</option>
+                            <option value="7">Reversible Defect</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="predict-button">Predict</button>
+            </form>
+
+            {% if prediction_text %}
+                <div class="result-box {{ result_class }}">
+                    <p class="result-text">{{ prediction_text }}</p>
+                </div>
+            {% endif %}
+        </main>
+        <footer class="footer">
+            <p>Developed by Pranshu Saraswat</p>
+            <p class="disclaimer">
+                Disclaimer: This application is for educational purposes only. It does not provide medical advice. Consult a healthcare professional for a medical diagnosis.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
